@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ŞİMDİ / REHBER — Avatar + Chat</title>
+
+  <!-- Stil -->
+  <link rel="stylesheet" href="/styles.css" />
+
+  <!-- Sol büyük avatar için -->
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <!-- (İsteğe bağlı) Header’da küçük 3D model kullanırsan -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.157.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+  <div class="page">
+    <!-- SOL: Büyük avatar alanı -->
+    <div class="avatar-pane">
+      <model-viewer
+        src="https://models.readyplayer.me/688f4423e9fd634becff5cf4.glb"
+        alt="Ready Player Me Avatar"
+        camera-controls
+        ar-status="not-presenting"
+        interaction-prompt="none">
+      </model-viewer>
+    </div>
+
+    <!-- SAĞ: Chat (HOME -> CONVO buraya render edilir) -->
+    <div class="chat-pane">
+      <div id="sr-widget-root"></div>
+    </div>
+  </div>
+
+  <!-- Chat UI/logic -->
+  <script src="/chat.js"></script>
+</body>
+</html>
